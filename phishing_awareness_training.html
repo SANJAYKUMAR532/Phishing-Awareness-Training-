@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case File: Phishing — Security Awareness Training</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root{
+  --bg: #10131a;
+  --bg2: #171c26;
+  --bg3: #1e2530;
+  --paper: #eae3cc;
+  --paper-dim: #d9d0ae;
+  --ink: #1b1f27;
+  --amber: #e0a63e;
+  --red: #c0463a;
+  --green: #4c8f66;
+  --wire: #384252;
+  --wire-soft: #262e3b;
+  --text-dim: #9aa5b5;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--paper);
+  font-family:var(--sans);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+::selection{background:var(--amber);color:var(--ink);}
+
+a{color:var(--amber);text-decoration:none;}
+
+.wrap{max-width:960px;margin:0 auto;padding:0 28px;}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(16,19,26,0.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--wire-soft);
+}
+.nav-inner{
+  max-width:960px;margin:0 auto;padding:14px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;
+}
+.nav-brand{
+  font-family:var(--mono);font-weight:800;font-size:13px;
+  letter-spacing:0.12em;color:var(--paper);
+  display:flex;align-items:center;gap:8px;
+}
+.nav-brand .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;}
+.nav-links a{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.06em;
+  color:var(--text-dim);text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--amber);}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:90px 0 70px;
+  position:relative;
+  border-bottom:1px solid var(--wire-soft);
+}
+.case-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;letter-spacing:0.15em;
+  color:var(--amber);text-transform:uppercase;
+  border:1px solid var(--wire);padding:6px 12px;border-radius:2px;
+  margin-bottom:28px;
+}
+.hero h1{
+  font-family:var(--mono);font-weight:800;
+  font-size:clamp(34px,6vw,58px);
+  line-height:1.08;letter-spacing:-0.01em;
+  color:var(--paper);
+  max-width:820px;
+}
+.hero h1 .strike{color:var(--red);}
+.hero p.lede{
+  margin-top:22px;font-size:17px;color:var(--text-dim);
+  max-width:560px;
+}
+.evidence-line{
+  margin-top:40px;
+  background:var(--bg2);border:1px solid var(--wire);
+  border-radius:4px;padding:18px 20px;
+  font-family:var(--mono);font-size:13px;color:var(--text-dim);
+  max-width:640px;
+  display:flex;align-items:baseline;gap:10px;
+}
+.evidence-line .label{color:var(--amber);flex-shrink:0;}
+.evidence-line .typed{color:var(--paper);border-right:2px solid var(--amber);white-space:nowrap;overflow:hidden;}
+
+/* ---------- SECTION SHELL ---------- */
+section.block{padding:70px 0;border-bottom:1px solid var(--wire-soft);}
+.exhibit-number{
+  font-family:var(--mono);font-size:12px;letter-spacing:0.15em;
+  color:var(--amber);text-transform:uppercase;margin-bottom:10px;
+  display:block;
+}
+h2.section-title{
+  font-family:var(--mono);font-weight:800;font-size:clamp(24px,3.4vw,34px);
+  color:var(--paper);margin-bottom:14px;letter-spacing:-0.01em;
+}
+.section-sub{color:var(--text-dim);max-width:620px;margin-bottom:36px;font-size:15px;}
+
+/* ---------- STAT ROW ---------- */
+.stat-row{display:flex;gap:36px;flex-wrap:wrap;margin-top:36px;}
+.stat{font-family:var(--mono);}
+.stat .num{font-size:34px;font-weight:800;color:var(--amber);}
+.stat .cap{font-size:12px;color:var(--text-dim);letter-spacing:0.05em;text-transform:uppercase;margin-top:4px;}
+
+/* ---------- EMAIL EXHIBIT ---------- */
+.exhibit-frame{
+  background:var(--paper);color:var(--ink);
+  border-radius:3px;overflow:hidden;
+  box-shadow:0 20px 50px -20px rgba(0,0,0,0.6);
+  position:relative;
+}
+.exhibit-frame::before{
+  content:'EXHIBIT A — SPOOFED INVOICE NOTICE';
+  position:absolute;top:10px;right:-38px;
+  background:var(--red);color:#fff;
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.08em;
+  padding:4px 44px;transform:rotate(6deg);
+  box-shadow:0 2px 6px rgba(0,0,0,0.3);
+}
+.email-head{
+  padding:20px 24px 16px;border-bottom:1px solid var(--paper-dim);
+  font-size:13px;
+}
+.email-head .row{display:flex;gap:10px;margin-bottom:5px;}
+.email-head .k{color:#6b6248;font-family:var(--mono);width:56px;flex-shrink:0;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;padding-top:2px;}
+.email-head .v{font-weight:500;}
+.flag-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--red);color:#fff;font-family:var(--mono);font-weight:800;font-size:11px;
+  cursor:pointer;border:none;margin-left:8px;vertical-align:middle;
+  flex-shrink:0;
+}
+.email-body{padding:22px 24px 26px;font-size:14px;}
+.email-body p{margin-bottom:12px;}
+.flag-inline{background:rgba(192,70,58,0.18);border-bottom:2px dotted var(--red);padding:0 2px;cursor:pointer;}
+
+.callout{
+  display:none;
+  background:var(--ink);color:var(--paper);
+  border-left:3px solid var(--amber);
+  font-family:var(--sans);font-size:13px;
+  padding:12px 14px;margin-top:10px;border-radius:0 3px 3px 0;
+}
+.callout.show{display:block;}
+.callout b{color:var(--amber);font-family:var(--mono);font-size:11px;letter-spacing:0.05em;text-transform:uppercase;display:block;margin-bottom:4px;}
+
+.exhibit-hint{
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  letter-spacing:0.05em;text-transform:uppercase;margin-bottom:14px;
+}
+
+/* ---------- TACTIC GRID ---------- */
+.tactic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--wire-soft);border:1px solid var(--wire-soft);}
+.tactic-card{background:var(--bg2);padding:24px 20px;transition:background .2s;}
+.tactic-card:hover{background:var(--bg3);}
+.tactic-card .tag{font-family:var(--mono);font-size:20px;color:var(--amber);margin-bottom:12px;}
+.tactic-card h3{font-family:var(--mono);font-size:14px;letter-spacing:0.03em;color:var(--paper);margin-bottom:8px;text-transform:uppercase;}
+.tactic-card p{font-size:13px;color:var(--text-dim);margin-bottom:10px;}
+.tactic-card .ex{font-size:12px;font-style:italic;color:var(--paper-dim);border-top:1px solid var(--wire-soft);padding-top:10px;}
+
+@media (max-width:720px){.tactic-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:480px){.tactic-grid{grid-template-columns:1fr;}}
+
+/* ---------- URL INSPECTOR ---------- */
+.url-check{
+  background:var(--bg2);border:1px solid var(--wire);border-radius:4px;
+  padding:20px 22px;margin-bottom:14px;
+}
+.url-check .bar{
+  font-family:var(--mono);font-size:14px;background:var(--bg);
+  border-radius:3px;padding:10px 14px;display:flex;align-items:center;gap:10px;
+  overflow-x:auto;white-space:nowrap;
+}
+.url-check .bar .dot-row{display:flex;gap:5px;flex-shrink:0;}
+.url-check .bar .dot-row span{width:8px;height:8px;border-radius:50%;background:var(--wire);}
+.url-check .verdict{margin-top:12px;font-size:13px;color:var(--text-dim);}
+.url-check .verdict b{color:var(--red);}
+.url-check.safe .verdict b{color:var(--green);}
+.bad-part{color:var(--red);font-weight:700;text-decoration:underline wavy;}
+.good-part{color:var(--green);font-weight:700;}
+
+/* ---------- PATTERN LIST ---------- */
+.pattern{
+  display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--wire-soft);
+}
+.pattern:first-child{border-top:none;}
+.pattern .idx{font-family:var(--mono);font-size:12px;color:var(--amber);flex-shrink:0;width:26px;padding-top:3px;}
+.pattern h4{font-family:var(--mono);font-size:15px;color:var(--paper);margin-bottom:6px;letter-spacing:0.01em;}
+.pattern p{font-size:14px;color:var(--text-dim);}
+
+/* ---------- CHECKLIST ---------- */
+.check-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+@media (max-width:680px){.check-cols{grid-template-columns:1fr;}}
+.check-col h4{
+  font-family:var(--mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+.check-col.do h4{color:var(--green);}
+.check-col.dont h4{color:var(--red);}
+.check-col ul{list-style:none;}
+.check-col li{
+  font-size:14px;color:var(--paper-dim);padding:10px 0 10px 26px;
+  border-top:1px solid var(--wire-soft);position:relative;
+}
+.check-col li:first-child{border-top:none;}
+.check-col.do li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700;}
+.check-col.dont li::before{content:'✕';position:absolute;left:0;color:var(--red);font-weight:700;}
+
+/* ---------- QUIZ ---------- */
+.quiz-shell{background:var(--bg2);border:1px solid var(--wire);border-radius:6px;padding:32px;}
+.quiz-progress{display:flex;gap:6px;margin-bottom:26px;}
+.quiz-progress .seg{height:4px;flex:1;background:var(--wire-soft);border-radius:2px;overflow:hidden;}
+.quiz-progress .seg.done{background:var(--amber);}
+.q-num{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:0.1em;margin-bottom:10px;text-transform:uppercase;}
+.q-text{font-size:17px;color:var(--paper);margin-bottom:20px;font-weight:500;}
+.q-options{display:flex;flex-direction:column;gap:10px;}
+.q-opt{
+  background:var(--bg);border:1px solid var(--wire);border-radius:4px;
+  padding:13px 16px;font-size:14px;color:var(--paper-dim);text-align:left;
+  cursor:pointer;transition:border-color .15s, background .15s;
+}
+.q-opt:hover{border-color:var(--amber);}
+.q-opt.correct{border-color:var(--green);background:rgba(76,143,102,0.12);color:var(--paper);}
+.q-opt.wrong{border-color:var(--red);background:rgba(192,70,58,0.12);color:var(--paper);}
+.q-opt:disabled{cursor:default;}
+.q-feedback{
+  margin-top:16px;font-size:13px;color:var(--text-dim);
+  background:var(--bg);border-left:3px solid var(--amber);
+  padding:12px 14px;border-radius:0 3px 3px 0;display:none;
+}
+.q-feedback.show{display:block;}
+.q-actions{margin-top:22px;display:flex;justify-content:flex-end;}
+.btn{
+  font-family:var(--mono);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;
+  background:var(--amber);color:var(--ink);border:none;padding:11px 22px;
+  border-radius:3px;cursor:pointer;font-weight:700;
+}
+.btn:disabled{opacity:0.3;cursor:not-allowed;}
+.btn.ghost{background:transparent;border:1px solid var(--wire);color:var(--paper-dim);}
+
+.quiz-result{text-align:center;padding:20px 0;}
+.quiz-result .score{font-family:var(--mono);font-size:56px;font-weight:800;color:var(--amber);}
+.quiz-result .verdict-text{font-size:15px;color:var(--paper-dim);margin-top:8px;max-width:420px;margin-left:auto;margin-right:auto;}
+
+/* ---------- FOOTER ---------- */
+footer{padding:50px 0 70px;text-align:center;}
+footer p{font-family:var(--mono);font-size:12px;color:var(--text-dim);letter-spacing:0.05em;}
+
+@media (max-width:600px){
+  .hero{padding:60px 0 50px;}
+  section.block{padding:50px 0;}
+  .exhibit-frame::before{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand"><span class="dot"></span> CASE FILE: PHISHING</div>
+    <div class="nav-links">
+      <a href="#anatomy">Anatomy</a>
+      <a href="#tactics">Tactics</a>
+      <a href="#sites">Fake Sites</a>
+      <a href="#patterns">Real Patterns</a>
+      <a href="#practices">Practices</a>
+      <a href="#quiz">Field Test</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <span class="case-tag">● Security Awareness Training</span>
+  <h1>Every phishing email<br>leaves <span class="strike">evidence.</span></h1>
+  <p class="lede">Attackers don't need to breach your firewall if they can convince a person to hand over the keys. This module trains your eye to spot the tells — before you click.</p>
+  <div class="evidence-line">
+    <span class="label">SUBJ:</span>
+    <span class="typed" id="typedLine">Action Required: Your account will be suspended in 24 hours</span>
+  </div>
+</header>
+
+<section class="block" id="intro">
+  <div class="wrap">
+    <span class="exhibit-number">Briefing</span>
+    <h2 class="section-title">What phishing actually is</h2>
+    <p class="section-sub">Phishing is a message — email, text, or chat — designed to impersonate someone you trust so you'll hand over credentials, money, or access. It doesn't rely on hacking software. It relies on hacking judgment, under time pressure.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">90%+</div><div class="cap">of breaches start with a phishing message</div></div>
+      <div class="stat"><div class="num">3 sec</div><div class="cap">average time before a rushed click</div></div>
+      <div class="stat"><div class="num">1</div><div class="cap">successful click is often all it takes</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="anatomy">
+  <div class="wrap">
+    <span class="exhibit-number">Exhibit A</span>
+    <h2 class="section-title">Anatomy of a phishing email</h2>
+    <p class="section-sub">This is a reconstructed example, not a real message. Click the numbered flags to see what gives it away.</p>
+    <p class="exhibit-hint">Tap a flag →</p>
+
+    <div class="exhibit-frame">
+      <div class="email-head">
+        <div class="row"><span class="k">From</span><span class="v">Billing Dept &lt;billing@paypa1-secure.com&gt;<button class="flag-btn" data-flag="f1">1</button></span></div>
+        <div class="row"><span class="k">To</span><span class="v">you@yourcompany.com</span></div>
+        <div class="row"><span class="k">Subject</span><span class="v">URGENT: Unusual activity detected on your account<button class="flag-btn" data-flag="f2">2</button></span></div>
+      </div>
+      <div class="email-body">
+        <p>Dear Valued Customer,<button class="flag-btn" data-flag="f3">3</button></p>
+        <p>We have detected unusual sign-in activity. Your account will be <b>permanently suspended within 24 hours</b> unless you verify your information immediately.<button class="flag-btn" data-flag="f4">4</button></p>
+        <p>Please click the secure link below to confirm your identity:<br>
+        <span class="flag-inline" data-flag="f5">http://paypal.com.account-verify.info/secure</span><button class="flag-btn" data-flag="f5">5</button></p>
+        <p>Failure too respond will result in permanent account closure and loss of funds.<button class="flag-btn" data-flag="f6">6</button></p>
+        <p>Thank you,<br>The Security Team</p>
+      </div>
+    </div>
+
+    <div id="f1" class="callout"><b>Flag 1 — Spoofed domain</b>"paypa1-secure.com" swaps the letter L for the number 1 and adds an unrelated word. Real companies send from their actual root domain, not a lookalike.</div>
+    <div id="f2" class="callout"><b>Flag 2 — Manufactured urgency</b>Words like "URGENT" and a countdown are designed to trigger a fast, emotional reaction instead of careful thinking.</div>
+    <div id="f3" class="callout"><b>Flag 3 — Generic greeting</b>A company that actually holds your account usually addresses you by name. "Valued Customer" often signals a mass-sent message.</div>
+    <div id="f4" class="callout"><b>Flag 4 — Threat + deadline</b>Combining a scary consequence with a short deadline is a classic pressure tactic to shut down your instinct to verify first.</div>
+    <div id="f5" class="callout"><b>Flag 5 — Mismatched link</b>The visible text looks like paypal.com, but the actual domain is "account-verify.info" — everything before the real domain is just a subdomain trick. Hover any link to check the real destination before clicking.</div>
+    <div id="f6" class="callout"><b>Flag 6 — Grammar and tone</b>"Failure too respond" — subtle typos and awkward phrasing are common in mass phishing campaigns, though attackers are increasingly using AI to clean this up, so don't rely on typos alone.</div>
+  </div>
+</section>
+
+<section class="block" id="tactics">
+  <div class="wrap">
+    <span class="exhibit-number">Exhibit B</span>
+    <h2 class="section-title">The social engineering playbook</h2>
+    <p class="section-sub">Every phishing message leans on one or more of these psychological levers. Learn the lever, and you'll spot the pull.</p>
+    <div class="tactic-grid">
+      <div class="tactic-card">
+        <div class="tag">⏱</div>
+        <h3>Urgency</h3>
+        <p>A ticking clock shuts down slow, careful thinking and pushes you toward a fast reaction.</p>
+        <div class="ex">"Your access expires in 2 hours."</div>
+      </div>
+      <div class="tactic-card">
+        <div class="tag">🛡</div>
+        <h3>Authority</h3>
+        <p>Impersonating a boss, IT, or a government agency borrows their credibility to get compliance.</p>
+        <div class="ex">"This is the CEO — I need a wire sent today."</div>
+      </div>
+      <div class="tactic-card">
+        <div class="tag">⚠</div>
+        <h3>Fear</h3>
+        <p>Threats of account loss, legal trouble, or fines override cautious judgment with anxiety.</p>
+        <div class="ex">"Unauthorized charge detected — click to dispute."</div>
+      </div>
+      <div class="tactic-card">
+        <div class="tag">?</div>
+        <h3>Curiosity</h3>
+        <p>A vague, intriguing message makes opening it feel more interesting than skipping it.</p>
+        <div class="ex">"Someone shared a document about you."</div>
+      </div>
+      <div class="tactic-card">
+        <div class="tag">◷</div>
+        <h3>Scarcity</h3>
+        <p>Limited-time framing suggests you'll lose something if you don't act right now.</p>
+        <div class="ex">"Only 1 seat left — confirm by 5pm."</div>
+      </div>
+      <div class="tactic-card">
+        <div class="tag">♥</div>
+        <h3>Familiarity</h3>
+        <p>Referencing a real coworker, vendor, or recent event makes the message feel already trusted.</p>
+        <div class="ex">"Following up on the invoice we discussed."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sites">
+  <div class="wrap">
+    <span class="exhibit-number">Exhibit C</span>
+    <h2 class="section-title">Spotting a fake website</h2>
+    <p class="section-sub">A convincing fake login page can be pixel-perfect. The address bar is where the truth usually hides.</p>
+
+    <div class="url-check">
+      <div class="bar">
+        <div class="dot-row"><span></span><span></span><span></span></div>
+        <span>https://<span class="bad-part">micros0ft-login</span>.secure-id.net/session</span>
+      </div>
+      <div class="verdict">Verdict: <b>Fake.</b> A zero replaces the "o," and the real brand name is jammed before an unrelated domain — the part right before the first single slash is what actually matters.</div>
+    </div>
+
+    <div class="url-check safe">
+      <div class="bar">
+        <div class="dot-row"><span></span><span></span><span></span></div>
+        <span>https://<span class="good-part">login.microsoftonline.com</span>/common</span>
+      </div>
+      <div class="verdict">Verdict: <b>Legitimate pattern.</b> The trusted root domain sits immediately before the first single slash, with no extra words or numbers spliced in.</div>
+    </div>
+
+    <div class="check-cols" style="margin-top:36px;">
+      <div class="check-col do">
+        <h4>What to check</h4>
+        <ul>
+          <li>Hover any link and read the actual destination before clicking</li>
+          <li>Read the domain right-to-left from the first single slash</li>
+          <li>Type known sites directly instead of following a link</li>
+          <li>Check for misspellings, extra hyphens, or swapped characters</li>
+        </ul>
+      </div>
+      <div class="check-col dont">
+        <h4>What not to trust</h4>
+        <ul>
+          <li>A padlock icon alone — attackers can get one too</li>
+          <li>A familiar logo or layout — both are easy to copy</li>
+          <li>Caller ID or display names — both can be faked</li>
+          <li>A link just because a contact's name looks right</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="patterns">
+  <div class="wrap">
+    <span class="exhibit-number">Exhibit D</span>
+    <h2 class="section-title">Recurring attack patterns</h2>
+    <p class="section-sub">Most phishing falls into a handful of well-worn formats. Recognize the format and you're already halfway to catching it.</p>
+
+    <div class="pattern">
+      <div class="idx">01</div>
+      <div><h4>Business Email Compromise</h4><p>An attacker impersonates an executive or finance contact, usually from a lookalike or hijacked address, to request an urgent wire transfer or gift card purchase — often timed to when the real person is traveling or unreachable.</p></div>
+    </div>
+    <div class="pattern">
+      <div class="idx">02</div>
+      <div><h4>Fake delivery notification</h4><p>A message claims a package couldn't be delivered and asks you to "confirm your address" or "pay a small fee," leading to a credential or payment-harvesting page.</p></div>
+    </div>
+    <div class="pattern">
+      <div class="idx">03</div>
+      <div><h4>IT / password reset lure</h4><p>An email mimics an internal IT notice about an expiring password or mailbox quota, linking to a fake login page that captures your real credentials.</p></div>
+    </div>
+    <div class="pattern">
+      <div class="idx">04</div>
+      <div><h4>Fake invoice or payment request</h4><p>An unexpected invoice or overdue payment notice pressures accounts-payable staff to pay quickly, often mimicking a real vendor's format.</p></div>
+    </div>
+    <div class="pattern">
+      <div class="idx">05</div>
+      <div><h4>Credential harvesting page</h4><p>A cloned login screen for email, cloud storage, or a bank sits behind a link, quietly logging whatever you type before redirecting you to the real site.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="practices">
+  <div class="wrap">
+    <span class="exhibit-number">Standard Procedure</span>
+    <h2 class="section-title">Best practices going forward</h2>
+    <div class="check-cols">
+      <div class="check-col do">
+        <h4>Do</h4>
+        <ul>
+          <li>Pause before acting on anything urgent — attackers manufacture urgency on purpose</li>
+          <li>Verify unusual requests through a second channel, like a phone call to a known number</li>
+          <li>Report suspicious messages to your security or IT team</li>
+          <li>Use multi-factor authentication everywhere it's offered</li>
+          <li>Keep software and browsers updated</li>
+        </ul>
+      </div>
+      <div class="check-col dont">
+        <h4>Don't</h4>
+        <ul>
+          <li>Click links or open attachments from unexpected senders</li>
+          <li>Reuse passwords across personal and work accounts</li>
+          <li>Enter credentials after clicking a link — navigate there yourself instead</li>
+          <li>Assume a message is safe because it looks polished</li>
+          <li>Feel embarrassed reporting a mistake — fast reporting limits damage</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="quiz" style="border-bottom:none;">
+  <div class="wrap">
+    <span class="exhibit-number">Field Test</span>
+    <h2 class="section-title">Put it to the test</h2>
+    <p class="section-sub">Five scenarios. Pick the safest response for each.</p>
+
+    <div class="quiz-shell">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div id="quizArea"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>CASE FILE: PHISHING — SECURITY AWARENESS TRAINING MODULE</p>
+</footer>
+
+<script>
+// ---------- Typed subject line ----------
+const typedEl = document.getElementById('typedLine');
+const fullText = typedEl.textContent;
+typedEl.textContent = '';
+let ti = 0;
+function typeChar(){
+  if(ti <= fullText.length){
+    typedEl.textContent = fullText.slice(0, ti);
+    ti++;
+    setTimeout(typeChar, 28);
+  } else {
+    typedEl.style.borderRight = '2px solid transparent';
+  }
+}
+setTimeout(typeChar, 500);
+
+// ---------- Exhibit flags ----------
+document.querySelectorAll('.flag-btn, .flag-inline').forEach(el => {
+  el.addEventListener('click', () => {
+    const id = el.dataset.flag;
+    const callout = document.getElementById(id);
+    if(callout) callout.classList.toggle('show');
+  });
+});
+
+// ---------- Quiz ----------
+const questions = [
+  {
+    q: "You get an email from your \"bank\" saying your account is locked and you must click a link within 1 hour to restore access. What's the safest move?",
+    options: [
+      "Click the link quickly before the deadline passes",
+      "Reply to the email asking if it's real",
+      "Ignore the email and log in directly by typing the bank's known address yourself",
+      "Forward it to a coworker to see if they got it too"
+    ],
+    correct: 2,
+    feedback: "Manufactured deadlines are a pressure tactic. Go directly to the site yourself — never through the email's link — to check your account status."
+  },
+  {
+    q: "A link's visible text reads \"yourcompany.com/login\" but hovering shows the real destination is \"yourcompany-login-secure.net\". What does this tell you?",
+    options: [
+      "Nothing unusual — companies often use extra domains",
+      "It's a strong sign of a spoofed link, since the real domain doesn't match what's displayed",
+      "It's safe as long as there's a padlock icon",
+      "It only matters if the email also has spelling errors"
+    ],
+    correct: 1,
+    feedback: "A mismatch between displayed text and the real link destination is one of the most reliable phishing signals — always hover before clicking."
+  },
+  {
+    q: "Your \"CEO\" emails you directly asking you to urgently buy gift cards and send the codes, saying they're in a meeting and can't talk. What should you do?",
+    options: [
+      "Buy the gift cards immediately since it's the CEO",
+      "Reply to the email to confirm first",
+      "Verify the request through a separate, known channel like a phone call before taking any action",
+      "Ask a coworker to buy them instead"
+    ],
+    correct: 2,
+    feedback: "This is a classic Business Email Compromise pattern. Unusual financial requests — especially ones discouraging a phone call — should always be verified through a separate, trusted channel."
+  },
+  {
+    q: "Which of these is the strongest single red flag in a suspicious email?",
+    options: [
+      "The email has a company logo",
+      "The message creates urgency and threatens a consequence if you don't act immediately",
+      "The email arrived outside of business hours",
+      "The email includes an unsubscribe link"
+    ],
+    correct: 1,
+    feedback: "Urgency plus a threatened consequence is designed to short-circuit careful thinking — it's one of the most consistent signals across phishing campaigns."
+  },
+  {
+    q: "You accidentally clicked a suspicious link and entered your password before realizing something was off. What's the best next step?",
+    options: [
+      "Do nothing and hope it wasn't noticed",
+      "Change that password immediately and report the incident to your security or IT team",
+      "Only mention it if something bad actually happens later",
+      "Delete the email so there's no record of it"
+    ],
+    correct: 1,
+    feedback: "Fast reporting is what limits damage. Security teams would always rather hear about it immediately than find out later — there's no penalty for reporting quickly."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function renderProgress(){
+  const bar = document.getElementById('quizProgress');
+  bar.innerHTML = '';
+  questions.forEach((_, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'seg' + (i < current ? ' done' : '');
+    bar.appendChild(seg);
+  });
+}
+
+function renderQuestion(){
+  answered = false;
+  renderProgress();
+  const area = document.getElementById('quizArea');
+  const item = questions[current];
+  area.innerHTML = `
+    <div class="q-num">Question ${current + 1} of ${questions.length}</div>
+    <div class="q-text">${item.q}</div>
+    <div class="q-options" id="qOptions"></div>
+    <div class="q-feedback" id="qFeedback">${item.feedback}</div>
+    <div class="q-actions">
+      <button class="btn" id="nextBtn" disabled>${current === questions.length - 1 ? 'See results' : 'Next question'}</button>
+    </div>
+  `;
+  const optsEl = document.getElementById('qOptions');
+  item.options.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'q-opt';
+    b.textContent = opt;
+    b.addEventListener('click', () => selectAnswer(i));
+    optsEl.appendChild(b);
+  });
+  document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+}
+
+function selectAnswer(i){
+  if(answered) return;
+  answered = true;
+  const item = questions[current];
+  const opts = document.querySelectorAll('#qOptions .q-opt');
+  opts.forEach((b, idx) => {
+    b.disabled = true;
+    if(idx === item.correct) b.classList.add('correct');
+    else if(idx === i) b.classList.add('wrong');
+  });
+  if(i === item.correct) score++;
+  document.getElementById('qFeedback').classList.add('show');
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQuestion(){
+  current++;
+  if(current >= questions.length){
+    renderResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function renderResult(){
+  renderProgress();
+  document.querySelectorAll('#quizProgress .seg').forEach(s => s.classList.add('done'));
+  const area = document.getElementById('quizArea');
+  let verdict;
+  if(score === questions.length) verdict = "Sharp eyes. You caught every red flag in this set.";
+  else if(score >= questions.length - 1) verdict = "Strong instincts. Just double-check the one you missed.";
+  else if(score >= questions.length / 2) verdict = "Good start — review the flagged patterns above and try again.";
+  else verdict = "Worth another pass through the exhibits above before this sticks.";
+
+  area.innerHTML = `
+    <div class="quiz-result">
+      <div class="q-num">Field Test Complete</div>
+      <div class="score">${score}/${questions.length}</div>
+      <div class="verdict-text">${verdict}</div>
+      <div class="q-actions" style="justify-content:center;margin-top:24px;">
+        <button class="btn ghost" id="retryBtn">Retake field test</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('retryBtn').addEventListener('click', () => {
+    current = 0; score = 0; renderQuestion();
+  });
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>
